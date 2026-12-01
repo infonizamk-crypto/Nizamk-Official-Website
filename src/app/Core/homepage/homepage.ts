@@ -1,7 +1,6 @@
 import { Component, OnDestroy, AfterViewInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import emailjs from '@emailjs/browser';
 
 interface ServiceTab {
   id: string;
