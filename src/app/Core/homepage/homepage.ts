@@ -1,6 +1,7 @@
 import { Component, OnDestroy, AfterViewInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import emailjs from '@emailjs/browser';
 
 interface ServiceTab {
   id: string;
@@ -21,6 +22,10 @@ interface ServiceTab {
 
 
 export class Homepage implements AfterViewInit, OnDestroy{
+
+  isSending = false;
+successMessage = '';
+errorMessage = '';
 
   isMobileMenuOpen = false;
   // حالة الـ Header Dynamic Theme
@@ -80,6 +85,7 @@ export class Homepage implements AfterViewInit, OnDestroy{
 
   contactData = {
     name: '',
+    phone: '',
     email: '',
     service: '',
     brief: ''
@@ -128,7 +134,51 @@ setupIntersectionObserver() {
     this.activeTabId = tabId;
   }
 
-  onSubmit(): void {
+  /*onSubmit(): void {
     console.log('Form Submitted:', this.contactData);
+  }*/
+ async onSubmit(): Promise<void> {
+
+  this.isSending = true;
+  this.successMessage = '';
+  this.errorMessage = '';
+
+  try {
+
+      emailjs.send(
+      'service_0oi185l',
+      'template_j6lez1i',
+      {
+        user_name: this.contactData.name,
+        user_phone: this.contactData.phone,
+        user_email: this.contactData.email,
+        service: this.contactData.service,
+        project_brief: this.contactData.brief
+      },
+      {
+        publicKey: '_h_rQ-ZqcyWXYPfOk'
+      }
+    );
+
+    this.successMessage = 'Your message has been sent successfully!';
+
+    this.contactData = {
+      name: '',
+      phone: '',
+      email: '',
+      service: '',
+      brief: ''
+    };
+
+  } catch (error) {
+
+    console.error('Email Error:', error);
+    this.errorMessage = 'Failed to send message. Please try again.';
+
+  } finally {
+
+    this.isSending = false;
+
   }
+}
 }

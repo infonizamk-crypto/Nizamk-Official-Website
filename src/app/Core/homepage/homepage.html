@@ -253,10 +253,14 @@
       </div>
 
       <div class="contact-card dark-bg">
-        <form (ngSubmit)="onSubmit()">
+        <form (ngSubmit)="onSubmit()" #contactForm="ngForm">
           <div class="form-group">
             <label>NAME</label>
             <input type="text" [(ngModel)]="contactData.name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" [(ngModel)]="contactData.phone" name="phone" placeholder="01xxxxxxxxx" required />
           </div>
           <div class="form-group">
             <label>EMAIL</label>
@@ -275,7 +279,24 @@
             <label>PROJECT BRIEF</label>
             <textarea [(ngModel)]="contactData.brief" name="brief" rows="4" placeholder="Tell us about your project..."></textarea>
           </div>
-          <button type="submit" class="btn-solid btn-full">Send message</button>
+        <!--<button type="submit" class="btn-solid btn-full">Send message</button>
+          -->
+        <button
+        type="submit"
+        class="btn-solid btn-full"
+        [disabled]="isSending || contactForm.invalid">
+
+        {{ isSending ? 'Sending...' : 'Send message' }}
+
+      </button>
+
+<p *ngIf="successMessage" class="success-message">
+  {{ successMessage }}
+</p>
+
+<p *ngIf="errorMessage" class="error-message">
+  {{ errorMessage }}
+</p>
         </form>
       </div>
     </div>
