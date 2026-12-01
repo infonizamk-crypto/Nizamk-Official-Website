@@ -145,7 +145,7 @@ setupIntersectionObserver() {
 
   try {
 
-      emailjs.send(
+      await emailjs.send(
       'service_0oi185l',
       'template_j6lez1i',
       {
